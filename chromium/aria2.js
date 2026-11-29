@@ -94,7 +94,7 @@ const aria2 = (() => {
     }
 
     function disconnect() {
-        if (!socket) {
+        if (socket === null) {
             return;
         }
 
@@ -158,7 +158,7 @@ const aria2 = (() => {
         },
 
         get ready() {
-            if (!socket) {
+            if (socket === null) {
                 return false;
             }
 
