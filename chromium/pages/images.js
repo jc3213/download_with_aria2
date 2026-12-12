@@ -99,7 +99,7 @@ chrome.tabs.getCurrent((tab) => {
     tabId = tab.id;
 });
 
-chrome.runtime.sendMessage({ action: 'state_images', params: id }, (message) => {
+chrome.runtime.sendMessage({ action: 'fetch_images', params: id }, (message) => {
     let config = message.options;
     let images = message.images;
 

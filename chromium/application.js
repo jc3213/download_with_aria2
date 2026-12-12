@@ -388,7 +388,7 @@ chrome.runtime.onMessage.addListener((message, sender, response) => {
         return true;
     }
 
-    if (action === 'state_popup') {
+    if (action === 'fetch_popup') {
         response({ storage: aria2Storage, options: aria2Config, version: aria2Version, isReady: aria2.ready });
         return;
     }
@@ -398,29 +398,29 @@ chrome.runtime.onMessage.addListener((message, sender, response) => {
         return true;
     }
 
-    if (action === 'state_options') {
+    if (action === 'fetch_options') {
         response({ system: systemManifest, storage: aria2Storage });
         return;
     }
 
-    if (action === 'state_jsonrpc') {
+    if (action === 'fetch_jsonrpc') {
         response({ options: aria2Config, version: aria2Version, isReady: aria2.ready });
         return;
     }
 
-    if (action === 'state_newdld') {
+    if (action === 'fetch_newdld') {
         response({ storage: aria2Storage, options: aria2Config });
         return;
     }
 
-    if (action === 'state_images') {
+    if (action === 'fetch_images') {
         let tab = aria2Inspect.get(params);
         let images = tab ? Array.from(tab.images.values()) : [];
         response({ system: systemManifest, headers: systemHeaders, images, storage: aria2Storage, options: aria2Config });
         return;
     }
 
-    if (action === 'state_remote') {
+    if (action === 'fetch_remote') {
         response({ system: systemManifest, options: aria2Config });
         return;
     }

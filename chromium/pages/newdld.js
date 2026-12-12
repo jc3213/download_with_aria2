@@ -191,7 +191,7 @@ chrome.tabs.onRemoved.addListener((tabId) => {
     }
 });
 
-chrome.runtime.sendMessage({ action: 'state_newdld' }, (message) => {
+chrome.runtime.sendMessage({ action: 'fetch_newdld' }, (message) => {
     let config = message.options;
     aria2Proxy = message.storage['proxy_server'];
     

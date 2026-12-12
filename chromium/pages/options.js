@@ -257,7 +257,7 @@ function changeHistoryFlush() {
 }
 
 document.getElementById('goto-jsonrpc').addEventListener('click', (event) => {
-    chrome.runtime.sendMessage({ action: 'state_jsonrpc' }, (message) => {
+    chrome.runtime.sendMessage({ action: 'fetch_jsonrpc' }, (message) => {
         if (!message.isReady) {
             return;
         }
@@ -443,7 +443,7 @@ function removeFromList(id, host, list) {
     saveChanges({ id, new_value, old_value, type: 'rules', remove: { list, index, rule } });
 }
 
-chrome.runtime.sendMessage({ action: 'state_options'}, (message) => {
+chrome.runtime.sendMessage({ action: 'fetch_options'}, (message) => {
     let system = message.system;
     aria2Storage = message.storage;
     aria2Version = system.version;

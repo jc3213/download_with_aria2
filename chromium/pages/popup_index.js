@@ -87,7 +87,7 @@ chrome.runtime.onMessage.addListener((message) => {
     }
 });
 
-chrome.runtime.sendMessage({ action: 'state_popup' }, (message) => {
+chrome.runtime.sendMessage({ action: 'fetch_popup' }, (message) => {
     let storage = message.storage;
     aria2Delay = storage['manager_interval'] * 1000;
     aria2Proxy = storage['proxy_server'];

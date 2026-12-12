@@ -9,7 +9,7 @@ window.addEventListener('message', (event) => {
     let id = message.id;
 
     if (aria2c === 'aria2c_status') {
-        chrome.runtime.sendMessage({ action: 'addon_remote' } , (result) => {
+        chrome.runtime.sendMessage({ action: 'fetch_remote' } , (result) => {
             window.postMessage({ aria2c: 'aria2c_response', id, result });
         });
         return;
